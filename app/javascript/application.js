@@ -10,3 +10,4 @@ document.addEventListener("turbo:load", function () {
 document.addEventListener("DOMContentLoaded", function () {
   $(".ui.dropdown").dropdown();
 });
+import "channels"
