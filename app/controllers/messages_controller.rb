@@ -7,7 +7,7 @@ class MessagesController < ApplicationController
   def create
     message = current_user.messages.build(message_params)
     if message.save
-      ActionCable.server.broadcast("chatroom_channel", { body: message.body })
+      ActionCable.server.broadcast("chatroom_channel", { body: render_message(message) })
       # redirect_to root_path
     end
   end
@@ -16,5 +16,9 @@ class MessagesController < ApplicationController
 
   def message_params
     params.require(:message).permit(:body)
+  end
+
+  def render_message(message)
+    render partial: "message", locals: { message: message }
   end
 end
